@@ -2,6 +2,17 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ClientController;
+use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DebtController;
+use App\Http\Controllers\ExpenseController;
+use App\Http\Controllers\MeasurementItemController;
+use App\Http\Controllers\MeasurementSheetController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\TrackingController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -9,7 +20,59 @@ Route::get('/', function () {
 
 Route::get('/dashboard', function () {
     return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware('auth')->name('dashboard');
+
+// --- Routes publiques ---
+Route::get('/suivi/{token}', [TrackingController::class, 'show'])->name('tracking.show');
+
+// --- Routes authentifiées (Breeze) ---
+Route::middleware('auth')->group(function () {
+
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Entreprise (1 par user)
+    Route::get('/company', [CompanyController::class, 'edit'])->name('company.edit');
+    Route::put('/company', [CompanyController::class, 'update'])->name('company.update');
+
+    // Clients
+    Route::resource('clients', ClientController::class);
+
+    // Fiches de mesures (imbriquées dans client)
+    Route::resource('clients.measurement-sheets', MeasurementSheetController::class)
+        ->except(['index', 'show'])
+        ->shallow();
+
+    // Mesures (imbriquées dans fiche)
+    Route::resource('measurement-sheets.measurement-items', MeasurementItemController::class)
+        ->except(['index', 'show'])
+        ->shallow();
+
+    // Commandes
+    Route::resource('orders', OrderController::class);
+    Route::patch('/orders/{order}/status', [OrderController::class, 'changeStatus'])
+        ->name('orders.status');
+
+    // Paiements
+    Route::resource('payments', PaymentController::class)->except(['show']);
+
+    // Dépenses
+    Route::resource('expenses', ExpenseController::class)->except(['show']);
+
+    // Dettes
+    Route::get('/debts', [DebtController::class, 'index'])->name('debts.index');
+
+    // Facture PDF
+    Route::get('/orders/{order}/invoice', [OrderController::class, 'invoice'])
+        ->name('orders.invoice');
+
+    // Lien WhatsApp de suivi
+    Route::get('/orders/{order}/whatsapp-tracking', [OrderController::class, 'whatsappTracking'])
+        ->name('orders.whatsapp-tracking');
+
+    // Rappel WhatsApp de dette
+    Route::get('/clients/{client}/whatsapp-debt', [ClientController::class, 'whatsappDebt'])
+        ->name('clients.whatsapp-debt');
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

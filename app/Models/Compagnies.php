@@ -11,7 +11,7 @@ class Company extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'name', 'phone', 'address', 'logo_path',
+        'user_id', 'name', 'phone', 'country_code', 'address', 'logo_path',
     ];
 
     public function user(): BelongsTo

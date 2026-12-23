@@ -1,3 +1,13 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Safe area pour iPhone (encoche en bas) */
+.safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Éviter le zoom auto sur les inputs en iOS (taille min 16px) */
+input, select, textarea {
+    font-size: 16px;
+}
