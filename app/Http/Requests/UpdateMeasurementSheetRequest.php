@@ -8,7 +8,8 @@ class UpdateMeasurementSheetRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->can('update', $this->route('measurementSheet'));
+        
+        return $this->user()->can('update', $this->route('measurement_sheet'));
     }
 
     public function rules(): array

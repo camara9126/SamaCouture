@@ -8,12 +8,18 @@ use App\Models\Expense;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Gate;
+
 
 class ExpenseController extends Controller
 {
     public function index(Request $request): View
     {
         $expenses = Expense::forUser($request->user()->id)
+            ->when($request->search, fn ($q, $search) => $q->where(function ($q) use ($search) {
+                $q->where('label', 'like', "%{$search}%")
+                ->orWhere('category', 'like', "%{$search}%");
+            }))
             ->orderByDesc('spent_at')
             ->paginate(20);
 
@@ -38,7 +44,7 @@ class ExpenseController extends Controller
 
     public function edit(Expense $expense): View
     {
-        $this->authorize('update', $expense);
+        Gate::authorize('update', $expense);
 
         return view('expenses.edit', compact('expense'));
     }
@@ -53,7 +59,7 @@ class ExpenseController extends Controller
 
     public function destroy(Expense $expense): RedirectResponse
     {
-        $this->authorize('delete', $expense);
+        Gate::authorize('delete', $expense);
 
         $expense->delete();
 

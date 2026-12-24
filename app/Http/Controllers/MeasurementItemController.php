@@ -8,6 +8,8 @@ use App\Models\MeasurementItem;
 use App\Models\MeasurementSheet;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+
 
 class MeasurementItemController extends Controller
 {
@@ -32,7 +34,7 @@ class MeasurementItemController extends Controller
 
     public function destroy(MeasurementItem $measurementItem): RedirectResponse
     {
-        $this->authorize('update', $measurementItem->sheet);
+        Gate::authorize('update', $measurementItem->sheet);
 
         $sheetId = $measurementItem->measurement_sheet_id;
         $measurementItem->delete();

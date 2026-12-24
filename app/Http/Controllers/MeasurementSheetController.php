@@ -9,12 +9,14 @@ use App\Models\MeasurementSheet;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Gate;
+
 
 class MeasurementSheetController extends Controller
 {
     public function create(Client $client): View
     {
-        $this->authorize('update', $client);
+        Gate::authorize('update', $client);
 
         return view('measurement-sheets.create', compact('client'));
     }
@@ -37,7 +39,7 @@ class MeasurementSheetController extends Controller
 
     public function edit(MeasurementSheet $measurementSheet): View
     {
-        $this->authorize('update', $measurementSheet);
+       Gate::authorize('update',  $measurementSheet);
 
         $measurementSheet->load(['client', 'items']);
 
@@ -65,7 +67,7 @@ class MeasurementSheetController extends Controller
 
     public function destroy(MeasurementSheet $measurementSheet): RedirectResponse
     {
-        $this->authorize('delete', $measurementSheet);
+       Gate::authorize('delete', $measurementSheet);
 
         $clientId = $measurementSheet->client_id;
 

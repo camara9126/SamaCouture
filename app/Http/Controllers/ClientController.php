@@ -10,6 +10,7 @@ use App\Services\ReminderService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Gate;
 
 class ClientController extends Controller
 {
@@ -52,7 +53,7 @@ class ClientController extends Controller
 
     public function show(Client $client): View
     {
-        $this->authorize('view', $client);
+        Gate::authorize('view', $client);
 
         $client->load([
             'measurementSheets.items',
@@ -67,7 +68,7 @@ class ClientController extends Controller
 
     public function edit(Client $client): View
     {
-        $this->authorize('update', $client);
+        Gate::authorize('update', $client);
 
         return view('clients.edit', compact('client'));
     }
@@ -82,7 +83,7 @@ class ClientController extends Controller
 
     public function destroy(Client $client): RedirectResponse
     {
-        $this->authorize('delete', $client);
+        Gate::authorize('delete', $client);
 
         $client->delete();
 
@@ -95,7 +96,7 @@ class ClientController extends Controller
      */
     public function whatsappDebt(Client $client)
     {
-        $this->authorize('view', $client);
+        Gate::authorize('view', $client);
 
         $totalDue = $this->debts->clientTotalDue($client);
 

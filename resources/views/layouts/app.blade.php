@@ -58,5 +58,7 @@
         @include('layouts.partials.nav-mobile')
     </nav>
 
+    @stack('scripts')
+
 </body>
 </html>

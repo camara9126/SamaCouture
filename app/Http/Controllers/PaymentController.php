@@ -10,6 +10,8 @@ use App\Services\PaymentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Gate;
+
 
 class PaymentController extends Controller
 {
@@ -47,7 +49,7 @@ class PaymentController extends Controller
 
     public function edit(Payment $payment): View
     {
-        $this->authorize('update', $payment);
+        Gate::authorize('update', $payment);
 
         $payment->load(['client', 'order']);
         $clients = Client::forUser(auth()->id())->orderBy('name')->get();
@@ -65,7 +67,7 @@ class PaymentController extends Controller
 
     public function destroy(Payment $payment): RedirectResponse
     {
-        $this->authorize('delete', $payment);
+        Gate::authorize('delete', $payment);
 
         $clientId = $payment->client_id;
         $this->payments->delete($payment);

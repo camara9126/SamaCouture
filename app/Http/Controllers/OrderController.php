@@ -14,6 +14,7 @@ use App\Services\ReminderService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Gate;
 
 class OrderController extends Controller
 {
@@ -42,7 +43,10 @@ class OrderController extends Controller
 
     public function create(Request $request): View
     {
-        $clients = Client::forUser($request->user()->id)->orderBy('name')->get();
+        $clients = Client::forUser($request->user()->id)
+            ->with(['measurementSheets.items'])
+            ->orderBy('name')
+            ->get();
 
         return view('orders.create', compact('clients'));
     }
@@ -58,7 +62,7 @@ class OrderController extends Controller
 
     public function show(Order $order): View
     {
-        $this->authorize('view', $order);
+        Gate::authorize('view', $order);
 
         $order->load(['client', 'items.measurementSheet', 'payments']);
 
@@ -67,10 +71,13 @@ class OrderController extends Controller
 
     public function edit(Order $order): View
     {
-        $this->authorize('update', $order);
+        Gate::authorize('update', $order);
 
         $order->load(['items', 'client']);
-        $clients = Client::forUser(auth()->id())->orderBy('name')->get();
+        $clients = Client::forUser(auth()->id())
+            ->with(['measurementSheets.items'])
+            ->orderBy('name')
+            ->get();
 
         return view('orders.edit', compact('order', 'clients'));
     }
@@ -85,7 +92,7 @@ class OrderController extends Controller
 
     public function destroy(Order $order): RedirectResponse
     {
-        $this->authorize('delete', $order);
+        Gate::authorize('delete', $order);
 
         $this->orders->delete($order);
 
@@ -103,7 +110,7 @@ class OrderController extends Controller
 
     public function invoice(Order $order)
     {
-        $this->authorize('view', $order);
+        Gate::authorize('view', $order);
 
         $pdf = $this->invoices->generate($order);
         $filename = $this->invoices->filename($order);
@@ -115,7 +122,7 @@ class OrderController extends Controller
 
     public function whatsappTracking(Order $order)
     {
-        $this->authorize('view', $order);
+        Gate::authorize('view', $order);
 
         $url = $this->reminders->whatsappTrackingLink($order);
 

@@ -8,7 +8,7 @@ class StoreMeasurementItemRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        $sheet = $this->route('measurementSheet');
+        $sheet = $this->route('measurement_sheet');
 
         return $sheet && $sheet->client->user_id === $this->user()->id;
     }

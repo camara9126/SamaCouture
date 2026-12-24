@@ -12,6 +12,7 @@ use App\Http\Controllers\MeasurementSheetController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\TrackingController;
+use App\Http\Controllers\QuickMeasureController;
 
 
 Route::get('/', function () {
@@ -36,6 +37,10 @@ Route::middleware('auth')->group(function () {
 
     // Clients
     Route::resource('clients', ClientController::class);
+
+    // Mesure rapide
+    Route::get('/mesure-rapide', [QuickMeasureController::class, 'create'])->name('quick-measure.create');
+    Route::post('/mesure-rapide', [QuickMeasureController::class, 'store'])->name('quick-measure.store');
 
     // Fiches de mesures (imbriquées dans client)
     Route::resource('clients.measurement-sheets', MeasurementSheetController::class)
