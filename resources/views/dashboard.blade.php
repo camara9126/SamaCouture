@@ -8,6 +8,32 @@
         use App\Support\Money;
     @endphp
 
+    @php
+        $subscription = auth()->user()->company?->activeSubscription;
+    @endphp
+
+    <!-- Affichage de l'état de l'abonnement  -->
+    @if ($subscription)
+        <div class="bg-white rounded-xl border border-gray-200 p-4 mb-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-gray-500 uppercase">Abonnement</p>
+                    <p class="text-sm font-semibold text-gray-900">{{ $subscription->plan->name }}</p>
+                </div>
+                <div class="text-right">
+                    @if ($subscription->isPaymentDue())
+                        <span class="text-xs font-medium text-red-600">Paiement dû</span>
+                        <a href="{{ route('subscription.payment') }}" class="block text-xs text-indigo-600 hover:underline">Payer</a>
+                    @else
+                        <span class="text-xs text-gray-500">
+                            Prochain paiement : {{ $subscription->next_payment_at->format('d/m/Y') }}
+                        </span>
+                    @endif
+                </div>
+            </div>
+        </div>
+    @endif
+
     {{-- ===== Cartes stats ===== --}}
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 mb-6">
         {{-- Revenus --}}

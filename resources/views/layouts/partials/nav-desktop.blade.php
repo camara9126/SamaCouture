@@ -7,7 +7,7 @@
                      alt="Logo" class="w-8 h-8 rounded object-cover">
             @endif
             <span class="font-bold text-gray-900 truncate">
-                {{ auth()->user()->company?->name ?? 'SmartCouture' }}
+                {{ auth()->user()->company?->name ?? 'SamaCouture' }}
             </span>
         </a>
     </div>

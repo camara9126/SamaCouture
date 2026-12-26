@@ -128,4 +128,18 @@
                class="text-sm text-gray-600 hover:text-gray-900">← Retour au client</a>
         </div>
     </div>
+
+    <!--  Agrandire l'image de la fiche en plein ecran -->
+    <script>
+        const image = document.getElementById('mon-image');
+        const bouton = document.getElementById('btn-fullscreen');
+
+        bouton.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            image.requestFullscreen(); // Active le plein écran
+        } else {
+            document.exitFullscreen(); // Quitte le plein écran (ou touche Échap)
+        }
+        });
+    </script>
 @endsection

@@ -13,18 +13,12 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\QuickMeasureController;
+use App\Http\Controllers\SubscriptionController;
 
-
-Route::get('/', function () {
-    return view('welcome');
-});
-
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware('auth')->name('dashboard');
 
 // --- Routes publiques ---
 Route::get('/suivi/{token}', [TrackingController::class, 'show'])->name('tracking.show');
+
 
 // --- Routes authentifiées (Breeze) ---
 Route::middleware('auth')->group(function () {
@@ -35,49 +29,60 @@ Route::middleware('auth')->group(function () {
     Route::get('/company', [CompanyController::class, 'edit'])->name('company.edit');
     Route::put('/company', [CompanyController::class, 'update'])->name('company.update');
 
-    // Clients
-    Route::resource('clients', ClientController::class);
+    // Subscription
+    Route::get('/abonnement/paiement', [SubscriptionController::class, 'showPaymentForm'])
+        ->name('subscription.payment');
+    Route::post('/abonnement/paiement', [SubscriptionController::class, 'pay'])
+        ->name('subscription.pay');
 
-    // Mesure rapide
-    Route::get('/mesure-rapide', [QuickMeasureController::class, 'create'])->name('quick-measure.create');
-    Route::post('/mesure-rapide', [QuickMeasureController::class, 'store'])->name('quick-measure.store');
 
-    // Fiches de mesures (imbriquées dans client)
-    Route::resource('clients.measurement-sheets', MeasurementSheetController::class)
-        ->except(['index', 'show'])
-        ->shallow();
+    // --- Routes métier (abonnement actif requis) ---
+    Route::middleware(['subscription.active'])->group(function () {
+        // Clients
+        Route::resource('clients', ClientController::class);
 
-    // Mesures (imbriquées dans fiche)
-    Route::resource('measurement-sheets.measurement-items', MeasurementItemController::class)
-        ->except(['index', 'show'])
-        ->shallow();
+        // Mesure rapide
+        Route::get('/mesure-rapide', [QuickMeasureController::class, 'create'])->name('quick-measure.create');
+        Route::post('/mesure-rapide', [QuickMeasureController::class, 'store'])->name('quick-measure.store');
 
-    // Commandes
-    Route::resource('orders', OrderController::class);
-    Route::patch('/orders/{order}/status', [OrderController::class, 'changeStatus'])
-        ->name('orders.status');
+        // Fiches de mesures (imbriquées dans client)
+        Route::resource('clients.measurement-sheets', MeasurementSheetController::class)
+            ->except(['index', 'show'])
+            ->shallow();
 
-    // Paiements
-    Route::resource('payments', PaymentController::class)->except(['show']);
+        // Mesures (imbriquées dans fiche)
+        Route::resource('measurement-sheets.measurement-items', MeasurementItemController::class)
+            ->except(['index', 'show'])
+            ->shallow();
 
-    // Dépenses
-    Route::resource('expenses', ExpenseController::class)->except(['show']);
+        // Commandes
+        Route::resource('orders', OrderController::class);
+        Route::patch('/orders/{order}/status', [OrderController::class, 'changeStatus'])
+            ->name('orders.status');
 
-    // Dettes
-    Route::get('/debts', [DebtController::class, 'index'])->name('debts.index');
+        // Paiements
+        Route::resource('payments', PaymentController::class)->except(['show']);
 
-    // Facture PDF
-    Route::get('/orders/{order}/invoice', [OrderController::class, 'invoice'])
-        ->name('orders.invoice');
+        // Dépenses
+        Route::resource('expenses', ExpenseController::class)->except(['show']);
 
-    // Lien WhatsApp de suivi
-    Route::get('/orders/{order}/whatsapp-tracking', [OrderController::class, 'whatsappTracking'])
-        ->name('orders.whatsapp-tracking');
+        // Dettes
+        Route::get('/debts', [DebtController::class, 'index'])->name('debts.index');
 
-    // Rappel WhatsApp de dette
-    Route::get('/clients/{client}/whatsapp-debt', [ClientController::class, 'whatsappDebt'])
-        ->name('clients.whatsapp-debt');
+        // Facture PDF
+        Route::get('/orders/{order}/invoice', [OrderController::class, 'invoice'])
+            ->name('orders.invoice');
+
+        // Lien WhatsApp de suivi
+        Route::get('/orders/{order}/whatsapp-tracking', [OrderController::class, 'whatsappTracking'])
+            ->name('orders.whatsapp-tracking');
+
+        // Rappel WhatsApp de dette
+        Route::get('/clients/{client}/whatsapp-debt', [ClientController::class, 'whatsappDebt'])
+            ->name('clients.whatsapp-debt');
+    });
 });
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

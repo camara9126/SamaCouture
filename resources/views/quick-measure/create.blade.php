@@ -46,22 +46,12 @@
 
                         {{-- Description + quantité + prix --}}
                         <div class="space-y-2">
-                            <div class="grid grid-cols-2 gap-2">
-                                <div>
-                                    <label class="block text-xs font-medium text-gray-600">Description *</label>
-                                    <input type="text" :name="`articles[${index}][description]`"
-                                        x-model="article.description" required
-                                        placeholder="Ex: Robe sur mesure"
-                                        class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1.5 text-sm focus:border-indigo-500 focus:ring-indigo-500">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-medium text-gray-600">Image</label>
-                                    <input type="file" :name="`articles[${index}][image_path]`"
-                                        x-model="article.image_path"
-                                        alt="Image de la fiche"
-                                        class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1.5 text-sm focus:border-indigo-500 focus:ring-indigo-500">
-                                        <p class="mt-1 text-xs text-gray-500">Téléversez une image de la fiche.</p>
-                                </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-600">Description *</label>
+                                <input type="text" :name="`articles[${index}][description]`"
+                                    x-model="article.description" required
+                                    placeholder="Ex: 2 piéces, Robe sur mesure"
+                                    class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1.5 text-sm focus:border-indigo-500 focus:ring-indigo-500">
                             </div>
 
                             <div class="grid grid-cols-2 gap-2">
@@ -84,7 +74,7 @@
                                 <label class="block text-xs font-medium text-gray-600">Nom de la fiche de mesures (optionnel)</label>
                                 <input type="text" :name="`articles[${index}][sheet_name]`"
                                        x-model="article.sheet_name"
-                                       placeholder="Ex: Robe, Boubou..."
+                                       placeholder="Ex: Gezner, Wax..."
                                        class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1.5 text-sm focus:border-indigo-500 focus:ring-indigo-500">
                             </div>
 
@@ -170,7 +160,6 @@
             return {
                 articles: [{
                     description: '',
-                    image_path: '',
                     quantity: 1,
                     unit_price: 0,
                     sheet_name: '',
@@ -180,7 +169,7 @@
                 addArticle() {
                     this.articles.push({
                         description: '',
-                        image_path: '',
+                        
                         quantity: 1,
                         unit_price: 0,
                         sheet_name: '',

@@ -35,7 +35,6 @@ class QuickMeasureController extends Controller
             'articles.*.quantity' => ['required_with:articles', 'integer', 'min:1'],
             'articles.*.unit_price' => ['required_with:articles', 'numeric', 'min:0'],
             'articles.*.sheet_name' => ['nullable', 'string', 'max:255'],
-            'articles.*.image_path' => ['nullable', 'string', 'max:255'],
             'articles.*.measures' => ['nullable', 'array'],
             'articles.*.measures.*.label' => ['required_with:articles.*.measures', 'string', 'max:255'],
             'articles.*.measures.*.value' => ['required_with:articles.*.measures', 'string', 'max:50'],
@@ -66,16 +65,8 @@ class QuickMeasureController extends Controller
                 // Créer la fiche de mesures si un nom est fourni
                 $sheet = null;
                 if (! empty($article['sheet_name'])) {
-                    // Image 
-                    if ($request->hasFile('image_path')) {
-                        $article['image_path'] = $request->file('image_path')
-                            ->store("measurement-sheets/{$client->id}", 'public');
-                    }
-                    unset($article['image_path']);
-
                     $sheet = $client->measurementSheets()->create([
                         'name' => $article['sheet_name'],
-                        'image_path' => $article['image_path'],
                     ]);
 
                     foreach ($article['measures'] ?? [] as $pos => $measure) {

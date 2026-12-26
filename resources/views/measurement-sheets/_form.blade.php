@@ -9,7 +9,7 @@
         <input type="text" name="name" id="name"
                value="{{ old('name', $measurementSheet->name ?? '') }}"
                required
-               placeholder="Ex: Robe, Boubou, Costume..."
+               placeholder="Ex: Voile, Gezner, Wax..."
                class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-indigo-500">
         @error('name') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
     </div>
@@ -20,9 +20,11 @@
 
         @if ($isEdit && $measurementSheet->image_path)
             <div class="mt-2 mb-2">
-                <img src="{{ $measurementSheet->imageUrl() }}"
-                     alt="Image de la fiche"
-                     class="w-32 h-32 object-cover rounded-lg border border-gray-200">
+                <button id="btn-fullscreen">
+                    <img src="{{ $measurementSheet->imageUrl() }}" id="mon-image"
+                        alt="Image de la fiche"
+                        class="w-32 h-32 object-cover rounded-lg border border-gray-200">
+                </button>
                 <p class="mt-1 text-xs text-gray-500">Image actuelle. Téléversez-en une nouvelle pour la remplacer.</p>
             </div>
         @endif
@@ -42,3 +44,4 @@
     <a href="{{ $isEdit ? route('clients.show', $measurementSheet->client_id) : route('clients.show', $client) }}"
        class="text-sm text-gray-600 hover:text-gray-900">Annuler</a>
 </div>
+

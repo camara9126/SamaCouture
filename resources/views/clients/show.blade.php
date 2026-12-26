@@ -79,7 +79,7 @@
     {{-- ===== Fiches de mesures ===== --}}
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden mb-4">
         <div class="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
-            <h3 class="text-sm font-semibold text-gray-900">Fiches de mesures</h3>
+            <h3 class="text-sm font-semibold text-gray-900">Fiches de mesures (Tissus)</h3>
             <a href="{{ route('clients.measurement-sheets.create', $client) }}"
                class="text-xs text-indigo-600 hover:underline">+ Ajouter</a>
         </div>
@@ -95,12 +95,13 @@
                         <div class="flex items-center justify-between">
                             <a href="{{ route('measurement-sheets.edit', $sheet) }}"
                                class="text-sm font-medium text-gray-900 hover:text-indigo-600">
+                               @if( $sheet->imageUrl())
+                                    <img src="{{ $sheet->imageUrl() }}" alt="Image de la fiche"
+                                        class="w-15 h-10 object-cover rounded-lg border border-gray-200">
+                                @endif
                                 {{ $sheet->name }}
                             </a>
-                            @if( $sheet->imageUrl())
-                                <img src="{{ $sheet->imageUrl() }}" alt="Image de la fiche"
-                                    class="w-15 h-10 object-cover rounded-lg border border-gray-200">
-                            @endif
+                            
                             <span class="text-xs text-gray-500">{{ $sheet->items->count() }} mesure(s)</span>
                         </div>
                         @if ($sheet->items->isNotEmpty())
