@@ -76,8 +76,21 @@ class SubscriptionService
         }
 
         // Sinon, il faut qu'un paiement couvre la période courante
-        return $subscription->payments()
+        if ($subscription->payments()
             ->where('period_end', '>=', now()->toDateString())
-            ->exists();
+            ->exists()) {
+            return true;
+        }
+
+        // Période de grâce : demande pending avec grace_ends_at dans le futur
+        if ($subscription->requests()
+            ->where('status', 'pending')
+            ->where('grace_ends_at', '>', now())
+            ->exists()) {
+            return true;
+        }
+
+        return false;
+
     }
 }

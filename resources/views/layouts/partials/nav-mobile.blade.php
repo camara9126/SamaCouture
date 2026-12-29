@@ -11,11 +11,13 @@
 <div class="grid grid-cols-5 h-16">
     @foreach ($items as $item)
         @php $active = request()->routeIs($item['match']); @endphp
-        <a href="{{ route($item['route']) }}"
-           class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition
-                  {{ $active ? 'text-indigo-600' : 'text-gray-500 hover:text-gray-800' }}">
-            <x-icon :name="$item['icon']" class="w-5 h-5" />
-            <span>{{ $item['label'] }}</span>
-        </a>
+        @unless (auth()->user()->isAdmin())
+            <a href="{{ route($item['route']) }}"
+            class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition
+                    {{ $active ? 'text-indigo-600' : 'text-gray-500 hover:text-gray-800' }}">
+                <x-icon :name="$item['icon']" class="w-5 h-5" />
+                <span>{{ $item['label'] }}</span>
+            </a>
+        @endunless
     @endforeach
 </div>

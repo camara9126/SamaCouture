@@ -5,7 +5,7 @@
 
 @section('content')
     <div class="max-w-lg">
-
+        <x-auth-session-status class="mb-4" :status="session('status')" />
         @php
             $subscription = auth()->user()->company?->activeSubscription;
         @endphp
@@ -108,5 +108,11 @@
                    class="text-sm text-gray-600 hover:text-gray-900">Annuler</a>
             </div>
         </form>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-4 mt-4">
+            <div class="flex items-center justify-between">
+                @include('profile.partials.update-password-form')
+            </div>
+        </div>
     </div>
 @endsection

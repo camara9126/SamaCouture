@@ -78,6 +78,10 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
+        if ($user->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
         return redirect()->route('dashboard', absolute: false)
             ->with('success', 'Bienvenue ! Votre compte et votre entreprise sont créés. Votre abonnement Standard est actif pour 1 mois offert.');
     }

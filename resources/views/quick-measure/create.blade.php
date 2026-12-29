@@ -47,28 +47,28 @@
                         {{-- Description + quantité + prix --}}
                         <div class="space-y-2">
                             <div>
-                                <label class="block text-xs font-medium text-gray-600">Description *</label>
+                                <label class="block text-xs font-medium text-gray-600">Description </label>
                                 <input type="text" :name="`articles[${index}][description]`"
-                                    x-model="article.description" required
+                                    x-model="article.description" 
                                     placeholder="Ex: 2 piéces, Robe sur mesure"
                                     class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1.5 text-sm focus:border-indigo-500 focus:ring-indigo-500">
                             </div>
 
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
-                                    <label class="block text-xs font-medium text-gray-600">Quantité *</label>
+                                    <label class="block text-xs font-medium text-gray-600">Quantité </label>
                                     <input type="number" :name="`articles[${index}][quantity]`"
-                                           x-model.number="article.quantity" min="1" required
+                                           x-model.number="article.quantity" min="1" 
                                            class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1.5 text-sm focus:border-indigo-500 focus:ring-indigo-500">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-medium text-gray-600">Prix unitaire (FCFA) *</label>
+                                    <label class="block text-xs font-medium text-gray-600">Prix unitaire (FCFA) </label>
                                     <input type="number" :name="`articles[${index}][unit_price]`"
-                                           x-model.number="article.unit_price" min="0" step="1" required
+                                           x-model.number="article.unit_price" min="0" step="1" 
                                            class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1.5 text-sm focus:border-indigo-500 focus:ring-indigo-500">
                                 </div>
                             </div>
-
+                            <br>
                             {{-- Nom de la fiche de mesures --}}
                             <div>
                                 <label class="block text-xs font-medium text-gray-600">Nom de la fiche de mesures (optionnel)</label>

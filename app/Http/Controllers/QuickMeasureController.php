@@ -31,9 +31,9 @@ class QuickMeasureController extends Controller
 
             // Articles + mesures
             'articles' => ['nullable', 'array'],
-            'articles.*.description' => ['required_with:articles', 'string', 'max:255'],
-            'articles.*.quantity' => ['required_with:articles', 'integer', 'min:1'],
-            'articles.*.unit_price' => ['required_with:articles', 'numeric', 'min:0'],
+            'articles.*.description' => ['nullable', 'string', 'max:255'],
+            'articles.*.quantity' => ['nullable', 'integer', 'min:1'],
+            'articles.*.unit_price' => ['nullable', 'numeric', 'min:0'],
             'articles.*.sheet_name' => ['nullable', 'string', 'max:255'],
             'articles.*.measures' => ['nullable', 'array'],
             'articles.*.measures.*.label' => ['required_with:articles.*.measures', 'string', 'max:255'],

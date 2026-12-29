@@ -19,7 +19,7 @@
                      alt="Logo" class="w-16 h-16 rounded-lg object-cover mx-auto mb-2">
             @endif
             <h1 class="text-lg font-bold text-gray-900">
-                {{ $order->user->company?->name ?? 'SmartCouture' }}
+                {{ $order->user->company?->name ?? 'SamaCouture' }}
             </h1>
             <p class="text-xs text-gray-500">Suivi de commande</p>
         </div>

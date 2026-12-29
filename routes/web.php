@@ -14,13 +14,32 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\QuickMeasureController;
 use App\Http\Controllers\SubscriptionController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\SubscriptionController as AdminSubscriptionController;
 
 
 // --- Routes publiques ---
 Route::get('/suivi/{token}', [TrackingController::class, 'show'])->name('tracking.show');
 
+// ---Routes Admin ---
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    // Dashboard
+    Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
 
-// --- Routes authentifiées (Breeze) ---
+    // Utilisateurs
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::get('/users/{user}', [AdminUserController::class, 'show'])->name('users.show');
+
+    // Demandes d'abonnement
+    Route::get('/subscriptions', [AdminSubscriptionController::class, 'index'])->name('subscriptions.index');
+    Route::get('/subscriptions/{subscriptionRequest}', [AdminSubscriptionController::class, 'show'])->name('subscriptions.show');
+    Route::post('/subscriptions/{subscriptionRequest}/approve', [AdminSubscriptionController::class, 'approve'])->name('subscriptions.approve');
+    Route::post('/subscriptions/{subscriptionRequest}/reject', [AdminSubscriptionController::class, 'reject'])->name('subscriptions.reject');
+});
+
+
+// --- Routes Utilisateurs authentifiées (Breeze) ---
 Route::middleware('auth')->group(function () {
 
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
@@ -34,6 +53,10 @@ Route::middleware('auth')->group(function () {
         ->name('subscription.payment');
     Route::post('/abonnement/paiement', [SubscriptionController::class, 'pay'])
         ->name('subscription.pay');
+
+    // Demande Abonnement
+    Route::post('/abonnement/demande', [SubscriptionController::class, 'submitRequest'])
+        ->name('subscription.request');
 
 
     // --- Routes métier (abonnement actif requis) ---
@@ -82,6 +105,8 @@ Route::middleware('auth')->group(function () {
             ->name('clients.whatsapp-debt');
     });
 });
+
+
 
 
 Route::middleware('auth')->group(function () {
