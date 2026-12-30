@@ -50,6 +50,11 @@
                         <x-icon name="cog" class="w-4 h-4" />
                         Mon entreprise
                     </a>
+                    <a href="{{ route('assistance.index') }}"
+                    class="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50">
+                        <x-icon name="cog" class="w-4 h-4" />
+                        Assistance
+                    </a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit"
@@ -67,10 +72,10 @@
             <h1 class="text-xl font-semibold text-gray-900">@yield('header', 'Tableau de bord')</h1>
             <div class="flex items-center gap-4">
                 <span class="text-sm text-gray-600">{{ auth()->user()->name }}</span>
-                <form method="POST" action="{{ route('logout') }}">
+                <!-- <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="text-sm text-gray-500 hover:text-gray-900">Déconnexion</button>
-                </form>
+                </form> -->
             </div>
         </header>
 

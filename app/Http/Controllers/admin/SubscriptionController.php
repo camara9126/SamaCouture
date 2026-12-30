@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SubscriptionRequest;
+use App\Models\Subscription;
 use App\Services\SubscriptionApprovalService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -47,5 +48,16 @@ class SubscriptionController extends Controller
 
         return redirect()->route('admin.subscriptions.show', $subscriptionRequest)
             ->with('success', 'Demande rejetée.');
+    }
+
+    public function updateLink(Request $request, Subscription $subscription): RedirectResponse
+    {
+        $data = $request->validate([
+            'payment_link' => ['nullable', 'url', 'max:255'],
+        ]);
+
+        $subscription->update(['payment_link' => $data['payment_link']]);
+
+        return back()->with('success', 'Lien de paiement mis à jour.');
     }
 }

@@ -14,6 +14,17 @@ return [
     |
     */
 
+    'saspay' => [
+        'standard_payment_link' => env('SASPAY_STANDARD_PAYMENT_LINK'),
+    ],
+
+    'support' => [
+        'email' => env('SUPPORT_EMAIL', 'support@smartcouture.com'),
+        'phone' => env('SUPPORT_PHONE', '+221 77 123 45 67'),
+        'whatsapp' => env('SUPPORT_WHATSAPP', '221771234567'),
+        'hours' => env('SUPPORT_HOURS', 'Lundi au vendredi, 9h — 18h'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

@@ -8,6 +8,27 @@
 
     <div class="max-w-2xl space-y-4">
 
+        <!-- Changer le lien d'un abonnement -->
+        @php $sub = $user->company?->activeSubscription; @endphp
+        @if ($sub)
+            <div class="bg-white rounded-xl border border-gray-200 p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <form method="POST" action="{{ route('admin.subscriptions.update-link', $sub) }}" class="mt-3">
+                        @csrf
+                        @method('PUT')
+                        <label class="block text-xs font-medium text-gray-600">Lien de paiement</label>
+                        <input type="url" name="payment_link" value="{{ $sub->payment_link }}"
+                            placeholder="https://pay.saspay.com/..."
+                            class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1.5 text-sm">
+                        <button type="submit"
+                                class="mt-1 text-xs bg-indigo-600 text-white rounded-lg px-2 py-1 hover:bg-indigo-700">
+                            Mettre à jour le lien
+                        </button>
+                    </form>
+                </div>
+            </div>
+        @endif
+
         {{-- ===== Infos utilisateur ===== --}}
         <div class="bg-white rounded-xl border border-gray-200 p-4">
             <h2 class="text-sm font-semibold text-gray-900 mb-2">Utilisateur</h2>
@@ -36,7 +57,9 @@
 
         {{-- ===== Abonnement ===== --}}
         @php $sub = $user->company?->activeSubscription; @endphp
+
         @if ($sub)
+
             <div class="bg-white rounded-xl border border-gray-200 p-4">
                 <div class="flex items-center justify-between mb-2">
                     <h2 class="text-sm font-semibold text-gray-900">Abonnement</h2>
@@ -91,7 +114,10 @@
                             @endforeach
                         </ul>
                     </div>
+
+                    
                 @endif
+
             </div>
         @else
             <div class="bg-white rounded-xl border border-gray-200 p-4 text-sm text-gray-500">

@@ -60,7 +60,7 @@
                         Cliquez sur le lien ci-dessous pour payer {{ \App\Support\Money::xof($subscription->plan->price_monthly) }}.
                         Une fois le paiement effectué, revenez soumettre votre demande de validation.
                     </p>
-                    <a href="https://link.saspay.me/x87jokn5hbe" target="_blank" rel="noopener"
+                    <a href="{{ $subscription->payment_link }}" target="_blank" rel="noopener"
                     class="inline-flex items-center gap-2 bg-indigo-600 text-white rounded-lg px-4 py-2.5 text-sm font-semibold hover:bg-indigo-700">
                         Payer maintenant
                     </a>

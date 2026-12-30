@@ -14,10 +14,16 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\QuickMeasureController;
 use App\Http\Controllers\SubscriptionController;
+use App\Http\Controllers\AssistanceController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\SubscriptionController as AdminSubscriptionController;
 
+
+// Landing Page
+Route::get('/', function() {
+    return view('sites.index');
+});
 
 // --- Routes publiques ---
 Route::get('/suivi/{token}', [TrackingController::class, 'show'])->name('tracking.show');
@@ -25,28 +31,41 @@ Route::get('/suivi/{token}', [TrackingController::class, 'show'])->name('trackin
 // ---Routes Admin ---
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     // Dashboard
-    Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
     // Utilisateurs
     Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
     Route::get('/users/{user}', [AdminUserController::class, 'show'])->name('users.show');
 
     // Demandes d'abonnement
-    Route::get('/subscriptions', [AdminSubscriptionController::class, 'index'])->name('subscriptions.index');
-    Route::get('/subscriptions/{subscriptionRequest}', [AdminSubscriptionController::class, 'show'])->name('subscriptions.show');
-    Route::post('/subscriptions/{subscriptionRequest}/approve', [AdminSubscriptionController::class, 'approve'])->name('subscriptions.approve');
-    Route::post('/subscriptions/{subscriptionRequest}/reject', [AdminSubscriptionController::class, 'reject'])->name('subscriptions.reject');
+    Route::get('/subscriptions', [AdminSubscriptionController::class, 'index'])
+        ->name('subscriptions.index');
+
+    Route::get('/subscriptions/{subscriptionRequest}', [AdminSubscriptionController::class, 'show'])
+        ->name('subscriptions.show');
+
+    Route::post('/subscriptions/{subscriptionRequest}/approve', [AdminSubscriptionController::class, 'approve'])
+        ->name('subscriptions.approve');
+
+    Route::post('/subscriptions/{subscriptionRequest}/reject', [AdminSubscriptionController::class, 'reject'])
+        ->name('subscriptions.reject');
+
+    Route::put('/subscriptions/{subscription}/link', [AdminSubscriptionController::class, 'updateLink'])
+    ->name('subscriptions.update-link');
 });
 
 
 // --- Routes Utilisateurs authentifiées (Breeze) ---
 Route::middleware('auth')->group(function () {
 
-    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Entreprise (1 par user)
     Route::get('/company', [CompanyController::class, 'edit'])->name('company.edit');
     Route::put('/company', [CompanyController::class, 'update'])->name('company.update');
+
+    // Assistance
+    Route::get('/assistance', [AssistanceController::class, 'index'])->name('assistance.index');
 
     // Subscription
     Route::get('/abonnement/paiement', [SubscriptionController::class, 'showPaymentForm'])

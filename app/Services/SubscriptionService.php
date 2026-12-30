@@ -28,6 +28,7 @@ class SubscriptionService
             'ends_at' => $endOfFirstMonth->toDateString(),
             'next_payment_at' => $endOfFirstMonth->toDateString(), // paiement dû à partir du 2e mois
             'status' => 'active',
+            'payment_link' => config('services.saspay.standard_payment_link'),
         ]);
     }
 

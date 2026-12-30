@@ -13,7 +13,7 @@ class Subscription extends Model
     use HasFactory;
 
     protected $fillable = [
-        'company_id', 'plan_id', 'starts_at', 'ends_at', 'next_payment_at', 'status',
+        'company_id', 'plan_id', 'starts_at', 'ends_at', 'next_payment_at', 'status', 'payment_link',
     ];
 
     protected function casts(): array
